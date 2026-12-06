@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5b4bdb">
+<title>Order Diary</title>
+<style>
+:root{--bg:#f3f2fb;--card:#fff;--tx:#1b1a2e;--mut:#7a7894;--ac:#5b4bdb;--ac2:#22b8a6;--on:#fff;--ln:#e8e6f5;--soft:#eeecfb;--dg:#e5484d;--g:linear-gradient(135deg,#5b4bdb,#8b5cf6 60%,#c084fc);--sh:0 4px 16px rgba(91,75,219,.10);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0f1a;--card:#181a2b;--tx:#ecebff;--mut:#9391b3;--ac:#9b8cff;--ac2:#34d3bf;--on:#14102e;--ln:#26294a;--soft:#222543;--dg:#ff6b70;--g:linear-gradient(135deg,#2a2468,#4a3aa8 70%,#6b4fd0);--sh:0 4px 16px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#0e0f1a;--card:#181a2b;--tx:#ecebff;--mut:#9391b3;--ac:#9b8cff;--ac2:#34d3bf;--on:#14102e;--ln:#26294a;--soft:#222543;--dg:#ff6b70;--g:linear-gradient(135deg,#2a2468,#4a3aa8 70%,#6b4fd0);--sh:0 4px 16px rgba(0,0,0,.35)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding-bottom:96px}
+.hd{background:var(--g);color:#fff;padding:14px 16px 56px;border-radius:0 0 28px 28px}
+.mr{display:flex;align-items:center;justify-content:space-between;font-weight:700}
+.ic{width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:20px;cursor:pointer}
+.hd small{display:block;opacity:.8;margin-top:10px}
+.big{font-size:38px;font-weight:800;letter-spacing:-1px;line-height:1.1}
+.body{padding:0 12px;margin-top:-40px}
+.card{background:var(--card);border-radius:18px;padding:12px;box-shadow:var(--sh);margin-bottom:12px}
+.card h3{margin:0 0 8px;font-size:14px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+button{font:inherit;cursor:pointer}
+.btn{padding:10px 14px;border:0;border-radius:12px;background:var(--ac);color:var(--on);font-weight:700}
+.btn.s{background:var(--soft);color:var(--tx)}
+input,textarea{padding:11px;border:1.5px solid var(--ln);border-radius:12px;background:var(--bg);color:var(--tx);font:inherit;min-width:0}
+input:focus,textarea:focus{outline:0;border-color:var(--ac)}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
+.dp{flex:0 0 auto;width:54px;padding:8px 0;border-radius:16px;border:0;background:var(--card);color:var(--tx);text-align:center;font-size:18px;font-weight:800;box-shadow:var(--sh);position:relative}
+.dp small{display:block;font-size:11px;font-weight:600;color:var(--mut)}
+.dp.on{background:var(--ac);color:var(--on)}.dp.on small{color:var(--on);opacity:.8}
+.dp i{position:absolute;bottom:4px;left:50%;margin-left:-2px;width:4px;height:4px;border-radius:2px;background:var(--ac2)}
+.dp.plus{overflow:hidden;font-size:22px;display:flex;align-items:center;justify-content:center;color:var(--ac)}
+.dp.plus input{position:absolute;inset:0;opacity:0;width:100%;height:100%}
+.r{display:flex;gap:8px}.r input{flex:1}
+.pv{font-size:14px;color:var(--mut);margin-top:6px;min-height:19px}.pv b{color:var(--ac2)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pc{background:var(--soft);border-radius:16px;padding:10px;border:2px solid transparent}
+.pc.has{border-color:var(--ac2)}
+.pn{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp{color:var(--mut);font-size:13px}
+.st{display:flex;align-items:center;justify-content:space-between;margin:8px 0 4px}
+.st button{width:38px;height:38px;border-radius:12px;border:0;background:var(--card);color:var(--tx);font-size:22px;font-weight:700}
+.st button.p{background:var(--ac);color:var(--on)}
+.st b{font-size:22px}
+.pa{font-size:13px;color:var(--ac2);font-weight:700;text-align:center;min-height:17px}
+.row{display:flex;align-items:center;gap:6px;padding:9px 0;border-bottom:1px solid var(--ln)}
+.row:last-child{border:0}
+.row .n{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row input{width:58px;padding:8px 2px;text-align:center}
+.row .am{min-width:66px;text-align:right;font-weight:800}
+.x{background:none;border:0;color:var(--dg);font-size:20px;padding:2px 6px}
+.mut{color:var(--mut);font-size:13px}
+.empty{text-align:center;color:var(--mut);padding:14px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.tile{background:var(--card);border-radius:16px;padding:12px;box-shadow:var(--sh)}
+.tile small{color:var(--mut);display:block}.tile b{font-size:20px}
+.chart{display:flex;align-items:flex-end;gap:4px;height:120px;overflow-x:auto;padding-top:6px}
+.cb{flex:1 0 14px;max-width:26px;border-radius:6px 6px 2px 2px;background:var(--g);min-height:3px;position:relative}
+.cb span{position:absolute;bottom:-17px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--mut)}
+.chart{margin-bottom:22px}
+.pr{padding:7px 0}.pr .l{display:flex;justify-content:space-between}
+.bar{height:7px;border-radius:4px;background:var(--ac2);margin-top:4px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);box-shadow:0 -4px 20px rgba(0,0,0,.08);display:flex;justify-content:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+.nav>div{display:flex;width:100%;max-width:560px}
+.nav button{flex:1;border:0;background:none;color:var(--mut);font-size:11px;font-weight:600;padding:4px 0}
+.nav button span{display:block;font-size:20px}
+.nav button.on{color:var(--ac)}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));max-width:536px;margin:auto;background:#24223a;color:#fff;border-radius:14px;padding:11px 14px;display:none;justify-content:space-between;align-items:center;z-index:9}
+#toast button{background:none;border:0;color:#b9aeff;font-weight:700}
+.seg{display:flex;gap:6px}.seg .btn{flex:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hd" id="hd"></div>
+<div class="body" id="main"></div>
+</div>
+<div id="toast"><span id="tmsg"></span><button id="tund" data-act="undo">Undo</button></div>
+<div class="nav"><div>
+<button class="vt" data-act="view" data-v="day"><span>📅</span>Orders</button>
+<button class="vt" data-act="view" data-v="rep"><span>📊</span>Report</button>
+<button class="vt" data-act="view" data-v="prod"><span>🏷️</span>Products</button>
+<button class="vt" data-act="view" data-v="set"><span>⚙️</span>Settings</button>
+</div></div>
+<script>
+var KEY="order-notepad-v3",db={prods:[],days:{}};
+function $(i){return document.getElementById(i)}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function inr(n){return "₹"+(Math.round(n*100)/100).toLocaleString("en-IN")}
+function pad(n){return String(n).padStart(2,"0")}
+function tdy(){var d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+try{var s0=localStorage.getItem(KEY);if(s0)db=JSON.parse(s0)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
+function applyTheme(){var r=document.documentElement;if(db.theme)r.setAttribute("data-theme",db.theme);else r.removeAttribute("data-theme")}
+applyTheme();
+var MN=["January","February","March","April","May","June","July","August","September","October","November","December"],DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+var sel=tdy(),Y=+sel.slice(0,4),M=+sel.slice(5,7),view="day",undoData=null,tmr;
+function mk(){return Y+"-"+pad(M)}
+function getDay(d){return db.days[d]||(db.days[d]={e:[],note:""})}
+function dayTot(d){var s=0,q=0,n=0;((db.days[d]||{e:[]}).e).forEach(function(x){s+=x.q*x.r;q+=x.q;n++});return{s:s,q:q,n:n}}
+function monthKeys(){var k=mk();return Object.keys(db.days).filter(function(d){return d.slice(0,7)===k&&db.days[d].e.length}).sort()}
+function monthDays(){var k=mk(),o={};Object.keys(db.days).forEach(function(d){if(d.slice(0,7)===k)o[d]=1});if(tdy().slice(0,7)===k)o[tdy()]=1;if(sel.slice(0,7)===k)o[sel]=1;return Object.keys(o).sort()}
+function pickSel(){var k=mk();if(tdy().slice(0,7)===k)sel=tdy();else{var ex=monthKeys();sel=ex.length?ex[ex.length-1]:k+"-01"}}
+function prod(id){return db.prods.filter(function(x){return x.id===id})[0]}
+function addQty(pid,q){var p=prod(pid);if(!p)return;var d=getDay(sel),ex=d.e.filter(function(x){return x.pid===pid&&x.r===p.r})[0];if(ex)ex.q+=q;else d.e.push({id:uid(),pid:pid,n:p.n,r:p.r,q:q});save()}
+function parse(t){t=t.trim().toLowerCase();if(!t)return null;var m=t.match(/\d+(\.\d+)?/),q=m?+m[0]:1;var nm=t.replace(m?m[0]:"","").replace(/\b[x×*]\b|[×*]/g," ").replace(/\s+/g," ").trim();if(!nm)return null;
+ var ps=db.prods,l=function(x){return x.n.toLowerCase()},p=ps.filter(function(x){return l(x)===nm})[0]||ps.filter(function(x){return l(x).indexOf(nm)===0})[0]||ps.filter(function(x){return l(x).indexOf(nm)>-1})[0];return p?{p:p,q:q}:{none:nm}}
+function fmtD(d){var dt=new Date(d+"T00:00:00");return DN[dt.getDay()]+", "+dt.getDate()+" "+MN[dt.getMonth()].slice(0,3)}
+function hdr(){
+ var h='<div class="mr"><button class="ic" data-act="mp">‹</button><span>'+MN[M-1]+' '+Y+'</span><button class="ic" data-act="mn">›</button></div>';
+ if(view==="day"){var t=dayTot(sel);h+='<small>'+(sel===tdy()?"Today’s total":fmtD(sel)+" total")+'</small><div class="big" id="dtot">'+inr(t.s)+'</div><small id="dsub">'+t.q+' pcs · '+t.n+' orders</small>'}
+ else if(view==="rep"){var g=0,q=0;monthKeys().forEach(function(d){var t=dayTot(d);g+=t.s;q+=t.q});h+='<small>Month total</small><div class="big">'+inr(g)+'</div><small>'+q+' pcs sold</small>'}
+ else{h+='<small>'+(view==="prod"?"Your catalog":"Preferences")+'</small><div class="big">'+(view==="prod"?"Products":"Settings")+'</div>'}
+ $("hd").innerHTML=h}
+function vDay(){
+ var h='<div class="strip">';
+ monthDays().forEach(function(d){var dt=new Date(d+"T00:00:00");h+='<button class="dp'+(d===sel?' on':'')+'" data-act="sel" data-d="'+d+'"><small>'+DN[dt.getDay()]+'</small>'+dt.getDate()+(dayTot(d).n&&d!==sel?'<i></i>':'')+'</button>'});
+ h+='<label class="dp plus">＋<input type="date" id="nd"></label></div>';
+ var d=db.days[sel]||{e:[],note:""};
+ h+='<div class="card"><h3>Quick add</h3><div class="r"><input id="sm" placeholder="Type: 2 fleece" autocomplete="off"><button class="btn" data-act="smadd">Add</button></div><div class="pv" id="pv">Type quantity and name, or tap + on a product</div></div>';
+ h+='<div class="card"><h3>Products</h3>';
+ if(!db.prods.length)h+='<div class="empty">No products yet. Add some in the Products tab.</div>';
+ h+='<div class="grid">';
+ db.prods.forEach(function(p){var es=d.e.filter(function(x){return x.pid===p.id}),c=0,a=0;es.forEach(function(x){c+=x.q;a+=x.q*x.r});
+  h+='<div class="pc'+(c?' has':'')+'"><div class="pn">'+esc(p.n)+'</div><div class="pp">'+inr(p.r)+' each</div><div class="st"><button data-act="dec" data-p="'+p.id+'">−</button><b>'+c+'</b><button class="p" data-act="chip" data-p="'+p.id+'">+</button></div><div class="pa">'+(c?inr(a):"")+'</div></div>'});
+ h+='</div></div><div class="card"><h3>Order list</h3>';
+ if(!d.e.length){h+='<div class="empty">Nothing added for this day yet.</div>';
+  var prev=Object.keys(db.days).filter(function(x){return x<sel&&db.days[x].e.length}).sort().pop();
+  if(prev)h+='<div style="text-align:center"><button class="btn s" data-act="copy" data-d="'+prev+'">Copy orders from '+fmtD(prev)+'</button></div>'}
+ d.e.forEach(function(x){h+='<div class="row"><div class="n">'+esc(x.n)+'</div><input type="number" inputmode="decimal" data-e="'+x.id+'" data-f="q" value="'+x.q+'"><span class="mut">×</span><input type="number" inputmode="decimal" data-e="'+x.id+'" data-f="r" value="'+x.r+'"><span class="am" data-am="'+x.id+'"></span><button class="x" data-act="del" data-e="'+x.id+'">×</button></div>'});
+ h+='</div><div class="card"><h3>Note</h3><textarea id="note" rows="2" style="width:100%" placeholder="Add a note for this day">'+esc(d.note||"")+'</textarea>';
+ if(d.e.length)h+='<div style="margin-top:8px"><button class="btn s" data-act="sumcopy">📋 Copy day summary</button></div>';
+ return h+'</div>'}
+function vRep(){
+ var ks=monthKeys();if(!ks.length)return '<div class="card empty">No orders in this month yet.</div>';
+ var pm={},g=0,q=0,mx=0,best=ks[0];
+ ks.forEach(function(d){var t=dayTot(d);g+=t.s;q+=t.q;if(t.s>mx){mx=t.s;best=d}db.days[d].e.forEach(function(x){var o=pm[x.n]=pm[x.n]||{q:0,s:0};o.q+=x.q;o.s+=x.q*x.r})});
+ var h='<div class="tiles"><div class="tile"><small>Daily average</small><b>'+inr(g/ks.length)+'</b></div><div class="tile"><small>Best day</small><b>'+fmtD(best)+'</b><small>'+inr(mx)+'</small></div></div>';
+ h+='<div class="card"><h3>Daily sales</h3><div class="chart">';
+ ks.forEach(function(d){h+='<div class="cb" style="height:'+Math.max(4,Math.round(dayTot(d).s/mx*100))+'%"><span>'+d.slice(8)+'</span></div>'});
+ h+='</div></div><div class="card"><h3>By product</h3>';
+ Object.keys(pm).sort(function(a,b){return pm[b].s-pm[a].s}).forEach(function(n){h+='<div class="pr"><div class="l"><b>'+esc(n)+'</b><span>'+pm[n].q+' pcs · <b>'+inr(pm[n].s)+'</b></span></div><div class="bar" style="width:'+Math.round(pm[n].s/g*100)+'%"></div></div>'});
+ h+='</div><div class="card"><h3>By day</h3>';
+ ks.slice().reverse().forEach(function(d){var t=dayTot(d);h+='<div class="row" style="cursor:pointer" data-act="goto" data-d="'+d+'"><div class="n">'+fmtD(d)+'</div><span class="mut">'+t.q+' pcs</span><span class="am">'+inr(t.s)+'</span></div>'});
+ return h+'</div><div class="card"><button class="btn s" data-act="repcopy">📋 Copy month report</button></div>'}
+function vProd(){
+ var h='<div class="card"><h3>Add product</h3><div class="r"><input id="pn" placeholder="Name (e.g. Fleece Jacket)" style="flex:2"><input id="pr" type="number" inputmode="decimal" placeholder="Price ₹"><button class="btn" data-act="padd">＋</button></div></div><div class="card"><h3>Catalog</h3>';
+ if(!db.prods.length)h+='<div class="empty">No products yet.</div>';
+ db.prods.forEach(function(p){h+='<div class="row"><div class="n">'+esc(p.n)+'</div><span class="mut">₹</span><input type="number" inputmode="decimal" data-prate="'+p.id+'" value="'+p.r+'"><button class="x" data-act="pdel" data-p="'+p.id+'">×</button></div>'});
+ return h+'</div><p class="mut" style="padding:0 6px">Changing a price only affects new orders. Old orders keep the price they were saved with.</p>'}
+function vSet(){
+ return '<div class="card"><h3>Theme</h3><div class="seg"><button class="btn s" data-act="theme" data-t="">Auto</button><button class="btn s" data-act="theme" data-t="light">Light</button><button class="btn s" data-act="theme" data-t="dark">Dark</button></div></div>'+
+ '<div class="card"><h3>Backup</h3><p class="mut" style="margin-top:0">Your data lives only in this browser. Copy a backup now and then, and paste it here to restore on another phone.</p><button class="btn" data-act="bk">📋 Copy backup</button><textarea id="rs" rows="3" style="width:100%;margin-top:10px" placeholder="Paste backup here to restore"></textarea><button class="btn s" style="margin-top:8px" data-act="restore">Restore from backup</button></div>'+
+ '<div class="card"><h3>Install on your phone</h3><p class="mut" style="margin:0">Android Chrome: ⋮ menu → Add to Home screen.<br>iPhone Safari: Share → Add to Home Screen.</p></div>'}
+function upd(){if(view!=="day")return;var d=db.days[sel]||{e:[]};d.e.forEach(function(x){var e=document.querySelector('[data-am="'+x.id+'"]');if(e)e.textContent=inr(x.q*x.r)});var t=dayTot(sel);$("dtot").textContent=inr(t.s);$("dsub").textContent=t.q+" pcs · "+t.n+" orders"}
+function render(keep){
+ document.querySelectorAll(".vt").forEach(function(b){b.classList.toggle("on",b.dataset.v===view)});
+ hdr();$("main").innerHTML=view==="day"?vDay():view==="rep"?vRep():view==="prod"?vProd():vSet();
+ upd();var on=document.querySelector(".dp.on");if(on)on.scrollIntoView({inline:"center",block:"nearest"});if(keep&&$("sm"))$("sm").focus()}
+function toast(m,u){$("tmsg").textContent=m;$("tund").style.display=u?"":"none";$("toast").style.display="flex";clearTimeout(tmr);tmr=setTimeout(function(){$("toast").style.display="none"},4000)}
+function copy(t){var ok=function(){toast("Copied ✓")},bad=function(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){toast("Could not copy")}a.remove()};
+ try{navigator.clipboard.writeText(t).then(ok,bad)}catch(e){bad()}}
+function smAdd(){var r=parse($("sm").value);if(!r||r.none){$("pv").textContent=r?"No product named “"+r.none+"”":"Type something like 2 fleece";return}addQty(r.p.id,r.q);render(true)}
+document.addEventListener("click",function(e){
+ var b=e.target.closest("[data-act]");if(!b)return;var a=b.dataset.act;
+ if(a==="view"){view=b.dataset.v;render();window.scrollTo(0,0)}
+ else if(a==="mp"||a==="mn"){M+=a==="mn"?1:-1;if(M<1){M=12;Y--}if(M>12){M=1;Y++}pickSel();render()}
+ else if(a==="sel"){sel=b.dataset.d;render()}
+ else if(a==="goto"){sel=b.dataset.d;view="day";render();window.scrollTo(0,0)}
+ else if(a==="chip"){addQty(b.dataset.p,1);render()}
+ else if(a==="dec"){var d=getDay(sel),es=d.e.filter(function(x){return x.pid===b.dataset.p});if(es.length){var x=es[es.length-1];x.q-=1;if(x.q<=0)d.e.splice(d.e.indexOf(x),1);save();render()}}
+ else if(a==="smadd")smAdd();
+ else if(a==="copy"){var d=getDay(sel);db.days[b.dataset.d].e.forEach(function(x){d.e.push({id:uid(),pid:x.pid,n:x.n,r:x.r,q:x.q})});save();render()}
+ else if(a==="del"){var d=getDay(sel),i=d.e.findIndex(function(x){return x.id===b.dataset.e});if(i<0)return;undoData={d:sel,i:i,x:d.e.splice(i,1)[0]};save();render();toast("Order removed",1)}
+ else if(a==="undo"&&undoData){db.days[undoData.d].e.splice(undoData.i,0,undoData.x);undoData=null;save();$("toast").style.display="none";render()}
+ else if(a==="padd"){var n=$("pn").value.trim();if(!n)return;db.prods.push({id:uid(),n:n,r:+$("pr").value||0});save();render()}
+ else if(a==="pdel"){if(b.dataset.arm!=="1"){b.dataset.arm="1";b.textContent="Sure?";return}db.prods=db.prods.filter(function(x){return x.id!==b.dataset.p});save();render()}
+ else if(a==="theme"){db.theme=b.dataset.t;save();applyTheme()}
+ else if(a==="bk")copy(JSON.stringify(db));
+ else if(a==="restore"){try{var o=JSON.parse($("rs").value);if(!o.prods||!o.days)throw 0;db=o;save();applyTheme();toast("Backup restored ✓");render()}catch(x){toast("That backup text is not valid")}}
+ else if(a==="sumcopy"){var d=db.days[sel],t=fmtD(sel)+"\n";d.e.forEach(function(x){t+=x.q+" × "+x.n+" @ "+inr(x.r)+" = "+inr(x.q*x.r)+"\n"});var s=dayTot(sel);copy(t+"Total: "+inr(s.s)+" ("+s.q+" pcs)")}
+ else if(a==="repcopy"){var t=MN[M-1]+" "+Y+"\n",g=0;monthKeys().forEach(function(d){var s=dayTot(d);g+=s.s;t+=fmtD(d)+": "+s.q+" pcs, "+inr(s.s)+"\n"});copy(t+"Month total: "+inr(g))}
+});
+document.addEventListener("input",function(e){var t=e.target;
+ if(t.dataset.f){var x=getDay(sel).e.filter(function(y){return y.id===t.dataset.e})[0];if(x){x[t.dataset.f]=+t.value||0;save();upd()}}
+ else if(t.dataset.prate){db.prods.forEach(function(p){if(p.id===t.dataset.prate)p.r=+t.value||0});save()}
+ else if(t.id==="note"){getDay(sel).note=t.value;save()}
+ else if(t.id==="sm"){var r=parse(t.value);$("pv").innerHTML=!r?"Type quantity and name, or tap + on a product":r.none?"No product named “"+esc(r.none)+"”":esc(r.p.n)+" × "+r.q+" = <b>"+inr(r.q*r.p.r)+"</b>"}
+});
+document.addEventListener("change",function(e){var t=e.target;
+ if(t.dataset.f)render();
+ else if(t.id==="nd"&&t.value){sel=t.value;Y=+sel.slice(0,4);M=+sel.slice(5,7);getDay(sel);save();render()}
+});
+document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.id==="sm")smAdd()});
+render();
+</script>
+</body>
+</html>
